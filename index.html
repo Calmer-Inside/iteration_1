@@ -12,12 +12,13 @@
   </head>
   <body>
     <main class="stage" aria-label="A face changing from sad to happy">
+      <canvas class="rain-overlay" id="rain-overlay" aria-hidden="true"></canvas>
       <div class="character" id="character">
         <svg class="face" viewBox="0 0 135 135" role="img" aria-labelledby="face-title">
           <title id="face-title">A face becoming happy</title>
           <circle class="face-color" cx="67.5" cy="67.5" r="67.5" fill="#E6D283" />
-          <circle cx="45" cy="57" r="5" fill="black" />
-          <circle cx="89" cy="57" r="5" fill="black" />
+          <circle class="eye-left" cx="45" cy="57" r="5" fill="black" />
+          <circle class="eye-right" cx="89" cy="57" r="5" fill="black" />
           <path class="mouth" d="M47 104C47 104 53.6667 96 67 96C80.3333 96 87 104 87 104" stroke="black" stroke-width="2" stroke-linecap="round" />
         </svg>
 
@@ -26,6 +27,9 @@
       </div>
     </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+    <script src="js/rain.js" defer></script>
+    <script src="js/eye-tracking.js" defer></script>
+    <script src="js/preloader.js" defer></script>
     <script src="js/main.js" defer></script>
   </body>
 </html>
