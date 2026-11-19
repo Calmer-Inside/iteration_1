@@ -1,79 +1,233 @@
 :root {
-  font-family: "Manrope", sans-serif;
-  color: #202020;
-  background: #fff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --face-fade-in-duration: 450ms;
+  --artwork-fade-in-duration: 450ms;
+  --artwork-fade-out-duration: 1600ms;
+  --hand-lift-duration: 900ms;
+  --hand-fade-out-duration: 250ms;
+  --face-dock-duration: 1500ms;
+  --brand-reveal-duration: 750ms;
+  --brand-fade-out-duration: 1600ms;
+  --content-scale-duration: 1600ms;
+  --background-circle-scale-duration: 3200ms;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
+html,
+body {
   min-height: 100%;
   margin: 0;
 }
 
 body {
   min-height: 100vh;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  background: #fff;
+  background: #FFF1B8;
 }
 
-.stage {
-  position: fixed;
-  inset: 0;
+.artwork-stage {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  place-items: center;
 }
 
-.character {
+.background-circle {
   position: fixed;
+  z-index: 0;
   top: 50%;
   left: 50%;
-  width: min(135px, 70vmin);
+  width: min(100vw, 100vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center;
+  pointer-events: none;
+  transition:
+    opacity var(--content-scale-duration) linear,
+    transform var(--background-circle-scale-duration) linear;
+}
+
+.background-circle.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.artwork-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(70vmin, 740px);
   aspect-ratio: 1;
   opacity: 0;
-  z-index: 2;
-  transform: translate(-50%, -50%);
+  transition:
+    opacity var(--artwork-fade-in-duration) ease-in,
+    transform var(--content-scale-duration) linear;
+  transform: scale(1);
   transform-origin: center;
 }
 
-.rain-overlay {
-  position: fixed;
-  z-index: 3;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
+.artwork-wrap.is-visible {
+  opacity: 1;
 }
 
-.face {
+.artwork-wrap.is-fading-out {
+  opacity: 0;
+  transition:
+    opacity var(--artwork-fade-out-duration) linear,
+    transform var(--content-scale-duration) linear;
+}
+
+.artwork-wrap.is-emphasized {
+  transform: translateY(-6vh) scale(1.5);
+}
+
+.artwork-wrap.is-emphasized.is-fading-out {
+  transform: translateY(-12vh) scale(2);
+}
+
+.face-disc {
+  position: fixed;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(70vmin, 740px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition:
+    opacity var(--face-fade-in-duration) ease-in,
+    top var(--face-dock-duration) ease-in-out,
+    left var(--face-dock-duration) ease-in-out,
+    width var(--face-dock-duration) ease-in-out,
+    transform var(--face-dock-duration) ease-in-out;
+}
+
+.face-disc.is-visible {
+  opacity: 1;
+}
+
+.face-disc.is-docked {
+  top: -38px;
+  left: calc(100vw - min(220px, 32vw, 32vh) + 38px);
+  width: min(220px, 32vw, 32vh);
+  transform: none;
+}
+
+.artwork {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.mouth {
+.brand-layer {
+  position: fixed;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(70vmin, 740px);
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  pointer-events: none;
+  transition:
+    opacity var(--brand-reveal-duration) ease-in,
+    transform var(--content-scale-duration) linear;
+}
+
+.brand-layer.is-visible {
+  opacity: 1;
+}
+
+.brand-layer.is-emphasized {
+  transform: translate(-50%, calc(-50% - 6vh)) scale(1.5);
+}
+
+.brand-layer.is-fading-out {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% - 12vh)) scale(2);
+  transition:
+    opacity var(--brand-fade-out-duration) linear,
+    transform var(--content-scale-duration) linear;
+}
+
+.brand-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mouth-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.animated-mouth {
   fill: none;
 }
 
 .hand {
   position: absolute;
-  /* The fingertips begin at y=0, aligned with the mouth corners. */
-  top: 77.04%;
-  width: 26.67%;
-  height: 34.82%;
+  top: 76.89%;
+  width: 23.18%;
+  height: 30.34%;
+  object-fit: contain;
   opacity: 0;
   pointer-events: none;
+  transition:
+    top var(--hand-lift-duration) ease-in-out,
+    opacity var(--hand-fade-out-duration) ease-out;
+}
+
+.hand.is-visible {
+  opacity: 1;
+}
+
+.hand.is-lifted {
+  top: 68.58%;
 }
 
 .hand-left {
-  left: 20.74%;
+  left: 28.85%;
+  transform: translateX(-53.85%);
 }
 
 .hand-right {
-  right: 20.74%;
+  left: 71.08%;
+  transform: translateX(-46.01%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork-wrap,
+  .face-disc {
+    opacity: 1;
+    transition-duration: 1ms;
+  }
+
+  .artwork-wrap,
+  .brand-layer,
+  .background-circle {
+    transition-duration: 1ms;
+  }
+
+  .brand-layer {
+    transition-duration: 1ms;
+  }
+
+  .hand {
+    transition-duration: 1ms;
+  }
 }

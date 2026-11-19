@@ -1,1 +1,1 @@
-window.startPreloader();
+window.preloaderPromise = runPreloader();

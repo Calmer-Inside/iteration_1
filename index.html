@@ -3,32 +3,45 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A smiley face animation">
+    <meta name="description" content="A little happier, one smile at a time.">
     <title>A Little Happier</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <main class="stage" aria-label="A face changing from sad to happy">
-      <canvas class="rain-overlay" id="rain-overlay" aria-hidden="true"></canvas>
-      <div class="character" id="character">
-        <svg class="face" viewBox="0 0 135 135" role="img" aria-labelledby="face-title">
-          <title id="face-title">A face becoming happy</title>
-          <circle class="face-color" cx="67.5" cy="67.5" r="67.5" fill="#E6D283" />
-          <circle class="eye-left" cx="45" cy="57" r="5" fill="black" />
-          <circle class="eye-right" cx="89" cy="57" r="5" fill="black" />
-          <path class="mouth" d="M47 104C47 104 53.6667 96 67 96C80.3333 96 87 104 87 104" stroke="black" stroke-width="2" stroke-linecap="round" />
-        </svg>
+    <main class="artwork-stage">
+      <div class="background-circle" aria-hidden="true"></div>
+      <svg class="face-disc" viewBox="0 0 1480 1480" aria-hidden="true">
+        <circle cx="740" cy="740" r="740" fill="#FFCC00" />
+        <g class="face-eyes">
+          <circle cx="484.5" cy="579.5" r="57.5" fill="black" />
+          <circle cx="994.5" cy="579.5" r="57.5" fill="black" />
+        </g>
+      </svg>
 
+      <div class="artwork-wrap">
+        <img
+          class="artwork"
+          src="assets/calmer-inside-artwork.svg"
+          alt="A yellow face with a straight mouth and a vertical line beneath it"
+        >
+        <svg class="mouth-overlay" viewBox="0 0 1480 1480" aria-hidden="true">
+          <path
+            class="animated-mouth"
+            d="M427 1138C427 1138 522.5 1138 739.5 1138C956.5 1138 1052 1138 1052 1138"
+            fill="none"
+            stroke="black"
+            stroke-width="15"
+            stroke-linecap="round"
+          />
+        </svg>
         <img class="hand hand-left" src="assets/hand-left.svg" alt="" aria-hidden="true">
         <img class="hand hand-right" src="assets/hand-right.svg" alt="" aria-hidden="true">
       </div>
+
+      <div class="brand-layer" role="img" aria-label="Calmer Inside logo and three stacked stones">
+        <img class="brand-artwork" src="assets/calmer-inside-brand.svg" alt="">
+      </div>
     </main>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
-    <script src="js/rain.js" defer></script>
-    <script src="js/eye-tracking.js" defer></script>
     <script src="js/preloader.js" defer></script>
     <script src="js/main.js" defer></script>
   </body>
