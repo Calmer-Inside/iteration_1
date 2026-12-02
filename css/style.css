@@ -217,9 +217,33 @@ body {
   line-height: 1.45;
 }
 
-.about-section > p:not(.eyebrow) {
-  max-width: 38rem;
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(16px, 4vmin, 32px);
   margin-bottom: 24px;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  object-fit: contain;
+}
+
+.profile-copy h2 {
+  margin-bottom: 18px;
+}
+
+.profile-copy p {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid #e3e0d5;
+  color: #56564b;
+  font-size: 0.94rem;
+  line-height: 1.4;
 }
 
 .artwork-stage {
@@ -434,5 +458,14 @@ body {
   .service-card {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 8px;
+  }
+
+  .about-profile {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 14px;
+  }
+
+  .profile-copy p {
+    font-size: 0.84rem;
   }
 }
