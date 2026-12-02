@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A little happier, one smile at a time.">
     <title>A Little Happier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <main class="artwork-stage">
+    <img class="site-logo" src="assets/logo_short.svg" alt="Calmer Inside">
+    <div class="artwork-stage" aria-hidden="true">
       <div class="background-circle" aria-hidden="true"></div>
       <svg class="face-disc" viewBox="0 0 1480 1480" aria-hidden="true">
         <circle cx="740" cy="740" r="740" fill="#FFCC00" />
@@ -41,6 +45,60 @@
       <div class="brand-layer" role="img" aria-label="Calmer Inside logo and three stacked stones">
         <img class="brand-artwork" src="assets/calmer-inside-brand.svg" alt="">
       </div>
+    </div>
+
+    <main class="healing-site" aria-label="Healing services" aria-hidden="true" inert>
+      <section class="intro" id="home">
+        <p class="eyebrow">MERU CHIKITSA · RAKKENHO</p>
+        <h1>Come back to yourself.</h1>
+        <p class="intro-copy">Gentle, holistic therapies to help you reconnect with your body, release tension, and find a little more ease.</p>
+        <a class="text-link" href="#services">Explore the sessions <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="content-section" id="services">
+        <p class="eyebrow">WAYS TO WORK TOGETHER</p>
+        <h2>Choose the support you need.</h2>
+        <div class="service-list">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <div><h3>Meru Chikitsa Session</h3><p>A gentle, 30-minute session using subtle touches along the spine.</p></div>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <div><h3>Rakkenho Session</h3><p>A Japanese full-body therapy that uses the soles of the feet to apply gentle pressure to points across the body.</p></div>
+          </article>
+          <article class="service-card service-card-featured">
+            <span class="service-number">03</span>
+            <div><h3>Wellness Consultation</h3><p>A one-to-one conversation to explore what kind of support may suit you.</p><span class="service-price">30 minutes · ₹349</span></div>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <div><h3>Customized Therapy Package</h3><p>A considered combination of Meru Chikitsa and Rakkenho, beginning with a one-time Wellness Consultation.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section therapy-section" id="therapies">
+        <p class="eyebrow">THE PRACTICES</p>
+        <h2>Two paths to greater ease.</h2>
+        <article class="therapy-detail">
+          <h3>Meru Chikitsa</h3>
+          <p>“Setting right using the spine.” This traditional Ayurvedic therapy uses gentle touches down the spine. A session typically lasts 30 minutes and offers space to unwind, become more aware of the body, and reconnect with a sense of well-being.</p>
+          <ul><li>Supports posture, flexibility, and spinal alignment</li><li>Encourages mind-body connection and body awareness</li><li>May support energy and emotional well-being</li></ul>
+        </article>
+        <article class="therapy-detail">
+          <h3>Rakkenho</h3>
+          <p>A Japanese full-body practice using the soles of the feet to gently massage pressure points. It works with the whole person and is intended to encourage relaxation and healthy circulation.</p>
+          <ul><li>May ease feelings of muscular stiffness and fatigue</li><li>Supports a sense of relaxation and rest</li><li>Encourages blood and lymph flow</li><li>Works with the body’s vagus nerve response</li></ul>
+        </article>
+      </section>
+
+      <section class="content-section about-section" id="about">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>Healing, and sharing what I’ve learned.</h2>
+        <p>I’m a healer and an Art of Living teacher. I also train people to become Rakkenho practitioners, sharing the practice with care and attention.</p>
+        <a class="text-link" href="#services">Find your starting point <span aria-hidden="true">↑</span></a>
+      </section>
     </main>
     <script src="js/preloader.js" defer></script>
     <script src="js/main.js" defer></script>

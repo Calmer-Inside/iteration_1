@@ -9,6 +9,7 @@
   --brand-fade-out-duration: 1600ms;
   --content-scale-duration: 1600ms;
   --background-circle-scale-duration: 3200ms;
+  --healing-content-clip-top: clamp(90px, 11vmin, 110px);
 }
 
 *,
@@ -29,6 +30,209 @@ body {
   place-items: center;
   overflow: hidden;
   background: #FFF1B8;
+  font-family: "Manjari", sans-serif;
+}
+
+.site-logo {
+  position: fixed;
+  z-index: 5;
+  top: calc((100vh - min(100vw, 100vh)) / 2 + 24px);
+  left: 50%;
+  height: 50px;
+  width: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 1200ms ease;
+}
+
+.site-logo.is-visible {
+  opacity: 1;
+}
+
+.healing-site {
+  position: fixed;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+  padding: calc(var(--healing-content-clip-top) + 14px) clamp(24px, 9vmin, 88px) 64px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 50%;
+  color: #202018;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%);
+  clip-path: inset(var(--healing-content-clip-top) 0 0 0);
+  scrollbar-width: none;
+  transition: opacity 1200ms ease, visibility 0s linear 1200ms;
+}
+
+.healing-site::-webkit-scrollbar {
+  display: none;
+}
+
+.healing-site.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.intro,
+.content-section {
+  width: min(100%, 640px);
+  margin-inline: auto;
+}
+
+.intro {
+  padding-bottom: clamp(56px, 10vmin, 96px);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #77745e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.healing-site h1,
+.healing-site h2,
+.healing-site h3,
+.healing-site p {
+  overflow-wrap: anywhere;
+}
+
+.healing-site h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 7vmin, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.intro-copy {
+  max-width: 36rem;
+  margin: 22px 0 24px;
+  color: #56564b;
+  font-size: clamp(1rem, 2.2vmin, 1.2rem);
+  line-height: 1.6;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.content-section {
+  padding-bottom: clamp(60px, 10vmin, 100px);
+  scroll-margin-top: 24px;
+}
+
+.healing-site h2 {
+  max-width: 16ch;
+  margin: 0 0 28px;
+  font-size: clamp(1.8rem, 4.5vmin, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.service-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  min-height: 150px;
+  padding: 18px 14px;
+  border: 1px solid #e3e0d5;
+  border-radius: 14px;
+  background: #fffdf6;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    cursor: pointer;
+    transform: translateY(-4px);
+    border-color: #d4ca9d;
+    box-shadow: 0 12px 28px rgb(69 61 27 / 10%);
+  }
+}
+
+.service-number {
+  padding-top: 3px;
+  color: #8c886f;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.healing-site h3 {
+  margin: 0 0 7px;
+  font-size: clamp(1.08rem, 2.6vmin, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.service-card p,
+.therapy-detail p,
+.about-section > p:not(.eyebrow) {
+  margin: 0;
+  color: #56564b;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.service-card-featured {
+  border-color: transparent;
+  background: #fff8dc;
+}
+
+.service-price {
+  display: inline-block;
+  margin-top: 10px;
+  color: #6c5b13;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.therapy-detail {
+  padding: 24px 0;
+  border-top: 1px solid #e3e0d5;
+}
+
+.therapy-detail p {
+  margin-bottom: 14px;
+}
+
+.therapy-detail ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: #56564b;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.about-section > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin-bottom: 24px;
 }
 
 .artwork-stage {
@@ -229,5 +433,21 @@ body {
 
   .hand {
     transition-duration: 1ms;
+  }
+
+  .service-card {
+    transition-duration: 1ms;
+  }
+}
+
+@media (max-width: 520px) {
+  .healing-site {
+    padding-right: 26px;
+    padding-left: 26px;
+  }
+
+  .service-card {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
   }
 }
