@@ -36,7 +36,7 @@ body {
 .site-logo {
   position: fixed;
   z-index: 5;
-  top: calc((100vh - min(100vw, 100vh)) / 2 + 24px);
+  top: calc((100vh - min(96vw, 96vh)) / 2 + 24px);
   left: 50%;
   height: 50px;
   width: auto;
@@ -55,17 +55,17 @@ body {
   z-index: 4;
   top: 50%;
   left: 50%;
-  width: min(100vw, 100vh);
-  height: min(100vw, 100vh);
+  width: min(96vw, 96vh);
+  height: min(96vw, 96vh);
   padding: calc(var(--healing-content-clip-top) + 14px) clamp(24px, 9vmin, 88px) 64px;
   overflow-x: hidden;
   overflow-y: auto;
-  border-radius: 50%;
+  border-radius: 28px;
   color: #202018;
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -50%);
-  clip-path: inset(var(--healing-content-clip-top) 0 0 0);
+  clip-path: inset(var(--healing-content-clip-top) 0 0 0 round 0 0 28px 28px);
   scrollbar-width: none;
   transition: opacity 1200ms ease, visibility 0s linear 1200ms;
 }
@@ -149,30 +149,15 @@ body {
 
 .service-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .service-card {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  align-content: start;
-  gap: 8px;
-  min-height: 150px;
-  padding: 18px 14px;
-  border: 1px solid #e3e0d5;
-  border-radius: 14px;
-  background: #fffdf6;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .service-card:hover {
-    cursor: pointer;
-    transform: translateY(-4px);
-    border-color: #d4ca9d;
-    box-shadow: 0 12px 28px rgb(69 61 27 / 10%);
-  }
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid #e3e0d5;
 }
 
 .service-number {
@@ -199,7 +184,9 @@ body {
 }
 
 .service-card-featured {
-  border-color: transparent;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 14px;
   background: #fff8dc;
 }
 
@@ -247,7 +234,7 @@ body {
   z-index: 0;
   top: 50%;
   left: 50%;
-  width: min(100vw, 100vh);
+  width: min(96vw, 96vh);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #fff;
@@ -257,11 +244,13 @@ body {
   pointer-events: none;
   transition:
     opacity var(--content-scale-duration) linear,
-    transform var(--background-circle-scale-duration) linear;
+    transform var(--background-circle-scale-duration) linear,
+    border-radius var(--background-circle-scale-duration) linear;
 }
 
 .background-circle.is-visible {
   opacity: 1;
+  border-radius: 28px;
   transform: translate(-50%, -50%) scale(1);
 }
 
@@ -432,10 +421,6 @@ body {
   }
 
   .hand {
-    transition-duration: 1ms;
-  }
-
-  .service-card {
     transition-duration: 1ms;
   }
 }
