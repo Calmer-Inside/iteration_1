@@ -472,6 +472,16 @@ body {
 }
 
 @media (max-width: 520px) {
+  .artwork-stage {
+    min-height: 100dvh;
+  }
+
+  .face-disc,
+  .brand-layer {
+    top: 50%;
+    top: 50dvh;
+  }
+
   .healing-site {
     --healing-content-padding-inline: 26px;
   }
@@ -479,7 +489,9 @@ body {
   .healing-site,
   .background-circle {
     top: calc(50% + 44px);
+    top: calc(50dvh + 44px);
     height: min(92vh, calc(96vw + 88px));
+    height: min(92dvh, calc(96vw + 88px));
   }
 
   .healing-site {
