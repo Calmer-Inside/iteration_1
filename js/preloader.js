@@ -34,6 +34,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 let pointerPosition = null;
 let isFaceDocked = false;
+let isScrollGazeActive = false;
 let eyeMovementAnimationFrame = null;
 let activeEyeTarget = null;
 let scrollSettleTimer = null;
@@ -145,12 +146,14 @@ const returnEyesToOriginalPosition = () => {
   const clearPointerTarget = () => {
     faceEyes.removeAttribute("transform");
     pointerPosition = null;
+    isScrollGazeActive = false;
   };
 
   animateEyeTranslation(0, 0, eyeReturnDuration, clearPointerTarget);
 };
 
 const handleHealingSiteScroll = () => {
+  isScrollGazeActive = true;
   lookTowardBottomLeftCorner();
   window.clearTimeout(scrollSettleTimer);
   scrollSettleTimer = window.setTimeout(returnEyesToOriginalPosition, scrollSettleDelay);
@@ -168,7 +171,7 @@ const beginContentScale = () => {
 };
 
 window.addEventListener("pointermove", (pointerEvent) => {
-  if (!supportsPointerEyeTracking || pointerEvent.pointerType === "touch") return;
+  if (!supportsPointerEyeTracking || isScrollGazeActive || pointerEvent.pointerType === "touch") return;
 
   if (eyeMovementAnimationFrame !== null) {
     window.cancelAnimationFrame(eyeMovementAnimationFrame);
