@@ -6,6 +6,7 @@ const faceEyes = document.querySelector(".face-eyes");
 const brandLayer = document.querySelector(".brand-layer");
 const artworkLayer = document.querySelector(".artwork-wrap");
 const backgroundCircle = document.querySelector(".background-circle");
+const healingSite = document.querySelector(".healing-site");
 const documentRootStyle = document.documentElement.style;
 
 // Keep each preloader timing in one place; CSS reads the matching custom properties.
@@ -22,6 +23,9 @@ const calmerInsideFadeInDuration = 750;
 const calmerInsideFadeOutDuration = 1600;
 const restHoldDuration = 0;
 const maximumEyeTravel = 370;
+const eyeReturnDuration = 520;
+const scrollGazeDuration = 700;
+const scrollSettleDelay = 160;
 const contentScaleDuration = 1600;
 const whiteCircleScaleDuration =
   contentScaleDuration + restHoldDuration + Math.max(artworkFadeOutDuration, calmerInsideFadeOutDuration);
@@ -30,6 +34,9 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 let pointerPosition = null;
 let isFaceDocked = false;
+let eyeMovementAnimationFrame = null;
+let activeEyeTarget = null;
+let scrollSettleTimer = null;
 let resolvePreloader;
 const completedFadeLayers = new Set();
 const preloaderPromise = new Promise((resolve) => {
@@ -47,14 +54,14 @@ documentRootStyle.setProperty("--brand-fade-out-duration", `${calmerInsideFadeOu
 documentRootStyle.setProperty("--content-scale-duration", `${contentScaleDuration}ms`);
 documentRootStyle.setProperty("--background-circle-scale-duration", `${whiteCircleScaleDuration}ms`);
 
-const updateEyePosition = () => {
-  if (!pointerPosition || !isFaceDocked) return;
+const calculateEyeOffset = (targetPosition) => {
+  if (!targetPosition || !isFaceDocked) return { x: 0, y: 0 };
 
   const faceBounds = faceDisc.getBoundingClientRect();
   const faceCenterX = faceBounds.left + faceBounds.width / 2;
   const faceCenterY = faceBounds.top + faceBounds.height / 2;
-  const pointerOffsetX = pointerPosition.x - faceCenterX;
-  const pointerOffsetY = pointerPosition.y - faceCenterY;
+  const pointerOffsetX = targetPosition.x - faceCenterX;
+  const pointerOffsetY = targetPosition.y - faceCenterY;
   const pointerDistance = Math.hypot(pointerOffsetX, pointerOffsetY);
   const farthestViewportCorner = Math.max(
     Math.hypot(faceCenterX, faceCenterY),
@@ -63,10 +70,90 @@ const updateEyePosition = () => {
     Math.hypot(window.innerWidth - faceCenterX, window.innerHeight - faceCenterY)
   );
   const travelRatio = Math.min(pointerDistance / farthestViewportCorner, 1);
-  const eyeOffsetX = (pointerOffsetX / (pointerDistance || 1)) * maximumEyeTravel * travelRatio;
-  const eyeOffsetY = (pointerOffsetY / (pointerDistance || 1)) * maximumEyeTravel * travelRatio;
+  return {
+    x: (pointerOffsetX / (pointerDistance || 1)) * maximumEyeTravel * travelRatio,
+    y: (pointerOffsetY / (pointerDistance || 1)) * maximumEyeTravel * travelRatio
+  };
+};
 
-  faceEyes.setAttribute("transform", `translate(${eyeOffsetX} ${eyeOffsetY})`);
+const updateEyePosition = () => {
+  if (!pointerPosition || !isFaceDocked) return;
+
+  const eyeOffset = calculateEyeOffset(pointerPosition);
+  faceEyes.setAttribute("transform", `translate(${eyeOffset.x} ${eyeOffset.y})`);
+};
+
+const animateEyeTranslation = (targetOffsetX, targetOffsetY, duration, onComplete) => {
+  if (
+    eyeMovementAnimationFrame !== null &&
+    activeEyeTarget?.x === targetOffsetX &&
+    activeEyeTarget?.y === targetOffsetY
+  ) {
+    return;
+  }
+
+  const currentTranslation = faceEyes.getAttribute("transform")?.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/);
+  const startingOffsetX = currentTranslation ? Number(currentTranslation[1]) : 0;
+  const startingOffsetY = currentTranslation ? Number(currentTranslation[2]) : 0;
+  const animationStartTime = performance.now();
+
+  if (eyeMovementAnimationFrame !== null) {
+    window.cancelAnimationFrame(eyeMovementAnimationFrame);
+    eyeMovementAnimationFrame = null;
+  }
+  activeEyeTarget = { x: targetOffsetX, y: targetOffsetY };
+
+  const animateTranslation = (frameTime) => {
+    const progress = Math.min((frameTime - animationStartTime) / duration, 1);
+    const easedProgress = progress * progress * (3 - 2 * progress);
+    const offsetX = startingOffsetX + (targetOffsetX - startingOffsetX) * easedProgress;
+    const offsetY = startingOffsetY + (targetOffsetY - startingOffsetY) * easedProgress;
+
+    faceEyes.setAttribute("transform", `translate(${offsetX} ${offsetY})`);
+
+    if (progress < 1) {
+      eyeMovementAnimationFrame = window.requestAnimationFrame(animateTranslation);
+      return;
+    }
+
+    eyeMovementAnimationFrame = null;
+    activeEyeTarget = null;
+    if (onComplete) onComplete();
+  };
+
+  if (prefersReducedMotion || duration <= 0) {
+    faceEyes.setAttribute("transform", `translate(${targetOffsetX} ${targetOffsetY})`);
+    eyeMovementAnimationFrame = null;
+    activeEyeTarget = null;
+    if (onComplete) onComplete();
+    return;
+  }
+
+  eyeMovementAnimationFrame = window.requestAnimationFrame(animateTranslation);
+};
+
+const lookTowardBottomLeftCorner = () => {
+  pointerPosition = {
+    x: 0,
+    y: window.innerHeight
+  };
+  const eyeOffset = calculateEyeOffset(pointerPosition);
+  animateEyeTranslation(eyeOffset.x, eyeOffset.y, scrollGazeDuration);
+};
+
+const returnEyesToOriginalPosition = () => {
+  const clearPointerTarget = () => {
+    faceEyes.removeAttribute("transform");
+    pointerPosition = null;
+  };
+
+  animateEyeTranslation(0, 0, eyeReturnDuration, clearPointerTarget);
+};
+
+const handleHealingSiteScroll = () => {
+  lookTowardBottomLeftCorner();
+  window.clearTimeout(scrollSettleTimer);
+  scrollSettleTimer = window.setTimeout(returnEyesToOriginalPosition, scrollSettleDelay);
 };
 
 const enableEyeTracking = () => {
@@ -83,9 +170,17 @@ const beginContentScale = () => {
 window.addEventListener("pointermove", (pointerEvent) => {
   if (!supportsPointerEyeTracking || pointerEvent.pointerType === "touch") return;
 
+  if (eyeMovementAnimationFrame !== null) {
+    window.cancelAnimationFrame(eyeMovementAnimationFrame);
+    eyeMovementAnimationFrame = null;
+    activeEyeTarget = null;
+  }
+
   pointerPosition = { x: pointerEvent.clientX, y: pointerEvent.clientY };
   updateEyePosition();
 });
+
+healingSite.addEventListener("scroll", handleHealingSiteScroll, { passive: true });
 
 faceDisc.addEventListener("transitionend", (transitionEvent) => {
   if (transitionEvent.propertyName === "top" && faceDisc.classList.contains("is-docked")) {
